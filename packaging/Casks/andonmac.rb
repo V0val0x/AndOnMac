@@ -1,6 +1,6 @@
 cask "andonmac" do
   version "2.5.2"
-  sha256 "1e01dfed168f4a27ce047d76448bf3cfdc5de6e63c05a1250da9585cf415f133"
+  sha256 "bdbbf90ff6fd5fd37c16276b0a64f74b8d1d8d69cc340a4261837e09495a69de"
 
   url "https://github.com/V0val0x/AndOnMac/releases/download/v#{version}/AndOnMac.dmg"
   name "AndOnMac"
