@@ -4,6 +4,15 @@ All notable changes to **AndOnMac** are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.5.2] - 2026-12-03
+
+### Added
+- **Daemon Build Version in `hello` Handshake (`daemon_version`):** `WireHelloPayload` now decodes the daemon build version reported by `android-daemon` v2.4.0+ (backward-compatibly `nil` for older daemons) and `DaemonTCPClient` exposes it via `daemonVersion`, letting macOS clients assert daemon compatibility without an extra round-trip. Synced with `DroidPath v2.4.0`.
+
+### Fixed
+- **`android-daemon` Source Parity with DroidPath:** Restored the bit-exact `android-daemon/src` contract (`diff -rq` is now empty again) by syncing the full `DroidPath v2.4.0` daemon — headless fleet support (`--wait-boot` `sys.boot_completed` polling, `UiAutomation.connect()` exponential backoff retries, ephemeral `--daemon-port 0`), opt-in Hybrid Vision streaming (`capture_vision` JPEG compressor with `FLAG_SECURE` hard-block), and the stale daemon Gradle version realigned to the workspace release (previously pinned at `1.0.0`).
+- **Cask SHA-256 Integrity:** `packaging/Casks/andonmac.rb` now pins the SHA-256 from the published release `checksums.txt` instead of a local DMG build (the `v2.5.1` pin did not match the CI-published DMG).
+
 ## [2.5.1] - 2026-11-22
 
 ### Added

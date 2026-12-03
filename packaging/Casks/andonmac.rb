@@ -1,5 +1,5 @@
 cask "andonmac" do
-  version "2.5.1"
+  version "2.5.2"
   sha256 "1e01dfed168f4a27ce047d76448bf3cfdc5de6e63c05a1250da9585cf415f133"
 
   url "https://github.com/V0val0x/AndOnMac/releases/download/v#{version}/AndOnMac.dmg"
