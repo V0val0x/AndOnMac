@@ -216,6 +216,15 @@ public actor DaemonTCPClient {
         return false
     }
 
+    /// Build version reported by the connected android-daemon in its `hello`
+    /// handshake (`nil` for pre-2.4.0 daemons that omit `daemon_version`).
+    public var daemonVersion: String? {
+        if case .connected(let hello) = state {
+            return hello?.daemonVersion
+        }
+        return nil
+    }
+
     /// Waits briefly for an in-progress handshake (`.connecting` or `.connected(hello: nil)`)
     /// to deliver `WireHello` so cold-start MCP calls can use native TCP input instead of
     /// falling back to ADB while `hello` is still in flight. Returns immediately if already

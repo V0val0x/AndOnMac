@@ -70,6 +70,16 @@ final class AndroidShadowGraphKitTests: XCTestCase {
         XCTAssertEqual(hello.sdkInt, 36)
         XCTAssertEqual(hello.deviceModel, "Pixel 10a")
         XCTAssertEqual(hello.pid, 4242)
+        XCTAssertNil(hello.daemonVersion, "legacy daemon omits daemon_version")
+
+        // 1b. hello from a v2.4.0+ daemon reporting its build version
+        let versionedHelloLine = #"{"type":"hello","protocol_version":1,"format":"ndjson/1","sdk_int":37,"device_model":"Pixel 10a","pid":4242,"capabilities":["input","hybrid_vision"],"daemon_version":"2.4.0"}"#
+        let versionedHelloMsg = try codec.decodeFrame(Data(versionedHelloLine.utf8))
+        guard case .hello(let versionedHello) = versionedHelloMsg else {
+            return XCTFail("Expected .hello")
+        }
+        XCTAssertEqual(versionedHello.daemonVersion, "2.4.0")
+        XCTAssertTrue(versionedHello.supportsNativeInput)
 
         // 2. snapshot
         let snapLine = #"{"type":"snapshot","seq":10,"ts_ms":1700000000,"reason":"initial","package":"com.android.settings","window_id":7,"node_count":1,"nodes":[{"index":0,"text":"Display","resource_id":"com.android.settings:id/title","content_desc":"","class":"TextView","clickable":true,"scrollable":false,"bounds":"[40,200][500,300]","center_x":270,"center_y":250,"node_id":999,"parent_id":null,"window_id":7,"child_index":0,"depth":1,"package_name":"com.android.settings","editable":false,"focused":false,"checked":false,"enabled":true,"visible":true}]}"#

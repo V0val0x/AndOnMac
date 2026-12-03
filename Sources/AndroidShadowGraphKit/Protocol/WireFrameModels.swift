@@ -25,6 +25,9 @@ public struct WireHelloPayload: Decodable, Sendable, Equatable {
     public let deviceModel: String
     public let pid: Int64
     public let capabilities: [String]
+    /// Daemon build version, reported by android-daemon v2.4.0+ (`daemon_version`).
+    /// `nil` for older daemons that omit the field.
+    public let daemonVersion: String?
 
     public var supportsNativeInput: Bool {
         capabilities.contains("input")
@@ -37,6 +40,7 @@ public struct WireHelloPayload: Decodable, Sendable, Equatable {
         case deviceModel = "device_model"
         case pid
         case capabilities
+        case daemonVersion = "daemon_version"
     }
 
     public init(from decoder: Decoder) throws {
@@ -47,6 +51,7 @@ public struct WireHelloPayload: Decodable, Sendable, Equatable {
         self.deviceModel = try c.decode(String.self, forKey: .deviceModel)
         self.pid = try c.decode(Int64.self, forKey: .pid)
         self.capabilities = try c.decodeIfPresent([String].self, forKey: .capabilities) ?? []
+        self.daemonVersion = try c.decodeIfPresent(String.self, forKey: .daemonVersion)
     }
 
     public init(
@@ -55,7 +60,8 @@ public struct WireHelloPayload: Decodable, Sendable, Equatable {
         sdkInt: Int,
         deviceModel: String,
         pid: Int64,
-        capabilities: [String] = []
+        capabilities: [String] = [],
+        daemonVersion: String? = nil
     ) {
         self.protocolVersion = protocolVersion
         self.format = format
@@ -63,6 +69,7 @@ public struct WireHelloPayload: Decodable, Sendable, Equatable {
         self.deviceModel = deviceModel
         self.pid = pid
         self.capabilities = capabilities
+        self.daemonVersion = daemonVersion
     }
 }
 
