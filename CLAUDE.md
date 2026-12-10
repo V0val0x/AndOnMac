@@ -31,3 +31,8 @@ Follow this strict protocol whenever controlling an Android device through AndOn
 7. **Minimal-Token Efficiency (Cloud & Local / On-Device Models)**:
    - Prefer 1 high-level `android_navigate_to_node(target, auto_explore: true)` or `android_explore_and_click(target)` call over raw `android_get_ui_tree` + coordinate loops.
 <!-- DROIDPATH_MCP_RULES_END -->
+
+## Production lessons
+
+Learned from production by Codela:
+@.codela/lessons.md
