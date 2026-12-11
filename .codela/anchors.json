@@ -1,5 +1,452 @@
 {
  "version": 2,
- "files": {},
+ "files": {
+  "Sources/AndOnMac/App.swift": [
+   {
+    "id": "f6d54fd4-e5ab-4cd9-baca-0b1b3029b765",
+    "severity": "high",
+    "summary": "Mirror startup takes several seconds before isMirroring is true; poll-driven UI sync must honor isStarting, and `adb tcpip` (restarts adbd) runs once per device.",
+    "file": ".codela/lessons/device-poll-tick-must-respect-in-progress-mirror-s-7bb895.md",
+    "keys": [
+     "isMirroring",
+     "isStarting",
+     "MirrorService.shared.isMirroring",
+     "startMirroring",
+     "onSessionStateChanged",
+     "toggleMirroring",
+     "stopMirroring",
+     "enableTcpIp",
+     "tcpipPromotedSerials",
+     "ScrcpyClient.shared.stop",
+     "stopBackgroundAudio"
+    ],
+    "topics": [
+     "device poll",
+     "mirror startup",
+     "mirror screen",
+     "wireless debugging",
+     "adb tcpip"
+    ]
+   }
+  ],
+  "Sources/AndOnMac/Models/AppState.swift": [
+   {
+    "id": "f6d54fd4-e5ab-4cd9-baca-0b1b3029b765",
+    "severity": "high",
+    "summary": "Mirror startup takes several seconds before isMirroring is true; poll-driven UI sync must honor isStarting, and `adb tcpip` (restarts adbd) runs once per device.",
+    "file": ".codela/lessons/device-poll-tick-must-respect-in-progress-mirror-s-7bb895.md",
+    "keys": [
+     "isMirroring",
+     "isStarting",
+     "MirrorService.shared.isMirroring",
+     "startMirroring",
+     "onSessionStateChanged",
+     "toggleMirroring",
+     "stopMirroring",
+     "enableTcpIp",
+     "tcpipPromotedSerials",
+     "ScrcpyClient.shared.stop",
+     "stopBackgroundAudio"
+    ],
+    "topics": [
+     "device poll",
+     "mirror startup",
+     "mirror screen",
+     "wireless debugging",
+     "adb tcpip"
+    ]
+   },
+   {
+    "id": "8d621712-0cf1-444e-9321-a78f99b7b66f",
+    "severity": "high",
+    "summary": "Decoded scrcpy frames arrive continuously: coalesce them to the latest image, observe frame-derived state only in leaf views, and never re-bind callbacks in updateNSView.",
+    "file": ".codela/lessons/keep-per-frame-video-work-out-of-swiftui-parents-a-7821b1.md",
+    "keys": [
+     "updateNSView",
+     "bindFrameCallback",
+     "decoderLock",
+     "isRunning",
+     "hasBoundCallback",
+     "sessionGeneration",
+     "knownDevices",
+     "lastKnownWifiIP",
+     "nsView.bindFrameCallback",
+     "pendingImage",
+     "readRawVideoStream",
+     "generation"
+    ],
+    "topics": [
+     "phone mirror",
+     "ambilight palette",
+     "video decoder",
+     "device switch",
+     "device frames"
+    ]
+   },
+   {
+    "id": "99f8ef88-1911-40ee-84ee-035ce8c7412c",
+    "severity": "medium",
+    "summary": "Wireless ADB pairing (pairDevice with host, port and 6-digit code) can hang indefinitely; always bound it with a short timeout (the fix uses 6s).",
+    "file": ".codela/lessons/wireless-adb-pairing-needs-a-hard-timeout-fdd4d3.md",
+    "keys": [
+     "pairDevice",
+     "appState",
+     "isProcessing"
+    ],
+    "topics": [
+     "wireless pairing",
+     "pairing dialog",
+     "app state",
+     "adb service",
+     "notification service"
+    ]
+   }
+  ],
+  "Sources/AndOnMac/Services/ADBService.swift": [
+   {
+    "id": "f3c68291-4ecf-4f23-8112-9fa3bce61729",
+    "severity": "high",
+    "summary": "When running adb via Process, read stdout/stderr pipes concurrently before waitUntilExit; reading only after exit can deadlock when the pipe buffer fills.",
+    "file": ".codela/lessons/drain-process-pipes-concurrently-before-waituntile-858c7e.md",
+    "keys": [
+     "waitUntilExit",
+     "readDataToEndOfFile",
+     "readabilityHandler",
+     "stdoutPipe",
+     "fileHandleForReading",
+     "readGroup"
+    ],
+    "topics": [
+     "adb service",
+     "device listing",
+     "shell commands",
+     "file pushes",
+     "dependency check"
+    ]
+   },
+   {
+    "id": "99f8ef88-1911-40ee-84ee-035ce8c7412c",
+    "severity": "medium",
+    "summary": "Wireless ADB pairing (pairDevice with host, port and 6-digit code) can hang indefinitely; always bound it with a short timeout (the fix uses 6s).",
+    "file": ".codela/lessons/wireless-adb-pairing-needs-a-hard-timeout-fdd4d3.md",
+    "keys": [
+     "pairDevice",
+     "appState",
+     "isProcessing"
+    ],
+    "topics": [
+     "wireless pairing",
+     "pairing dialog",
+     "app state",
+     "adb service",
+     "notification service"
+    ]
+   }
+  ],
+  "Sources/AndOnMac/Services/ConnectionManager/RouterlessBypassService.swift": [
+   {
+    "id": "f3c68291-4ecf-4f23-8112-9fa3bce61729",
+    "severity": "high",
+    "summary": "When running adb via Process, read stdout/stderr pipes concurrently before waitUntilExit; reading only after exit can deadlock when the pipe buffer fills.",
+    "file": ".codela/lessons/drain-process-pipes-concurrently-before-waituntile-858c7e.md",
+    "keys": [
+     "waitUntilExit",
+     "readDataToEndOfFile",
+     "readabilityHandler",
+     "stdoutPipe",
+     "fileHandleForReading",
+     "readGroup"
+    ],
+    "topics": [
+     "adb service",
+     "device listing",
+     "shell commands",
+     "file pushes",
+     "dependency check"
+    ]
+   }
+  ],
+  "Sources/AndOnMac/Services/DependencyService.swift": [
+   {
+    "id": "f3c68291-4ecf-4f23-8112-9fa3bce61729",
+    "severity": "high",
+    "summary": "When running adb via Process, read stdout/stderr pipes concurrently before waitUntilExit; reading only after exit can deadlock when the pipe buffer fills.",
+    "file": ".codela/lessons/drain-process-pipes-concurrently-before-waituntile-858c7e.md",
+    "keys": [
+     "waitUntilExit",
+     "readDataToEndOfFile",
+     "readabilityHandler",
+     "stdoutPipe",
+     "fileHandleForReading",
+     "readGroup"
+    ],
+    "topics": [
+     "adb service",
+     "device listing",
+     "shell commands",
+     "file pushes",
+     "dependency check"
+    ]
+   }
+  ],
+  "Sources/AndOnMac/Services/MirrorService.swift": [
+   {
+    "id": "f3c68291-4ecf-4f23-8112-9fa3bce61729",
+    "severity": "high",
+    "summary": "When running adb via Process, read stdout/stderr pipes concurrently before waitUntilExit; reading only after exit can deadlock when the pipe buffer fills.",
+    "file": ".codela/lessons/drain-process-pipes-concurrently-before-waituntile-858c7e.md",
+    "keys": [
+     "waitUntilExit",
+     "readDataToEndOfFile",
+     "readabilityHandler",
+     "stdoutPipe",
+     "fileHandleForReading",
+     "readGroup"
+    ],
+    "topics": [
+     "adb service",
+     "device listing",
+     "shell commands",
+     "file pushes",
+     "dependency check"
+    ]
+   },
+   {
+    "id": "f6d54fd4-e5ab-4cd9-baca-0b1b3029b765",
+    "severity": "high",
+    "summary": "Mirror startup takes several seconds before isMirroring is true; poll-driven UI sync must honor isStarting, and `adb tcpip` (restarts adbd) runs once per device.",
+    "file": ".codela/lessons/device-poll-tick-must-respect-in-progress-mirror-s-7bb895.md",
+    "keys": [
+     "isMirroring",
+     "isStarting",
+     "MirrorService.shared.isMirroring",
+     "startMirroring",
+     "onSessionStateChanged",
+     "toggleMirroring",
+     "stopMirroring",
+     "enableTcpIp",
+     "tcpipPromotedSerials",
+     "ScrcpyClient.shared.stop",
+     "stopBackgroundAudio"
+    ],
+    "topics": [
+     "device poll",
+     "mirror startup",
+     "mirror screen",
+     "wireless debugging",
+     "adb tcpip"
+    ]
+   },
+   {
+    "id": "8a8f0b2c-ba43-4180-89f3-e0c01ee09d84",
+    "severity": "medium",
+    "summary": "Start the scrcpy audio forwarder only after the video/control session connects, so two scrcpy-server pushes don't contend on one ADB transport.",
+    "file": ".codela/lessons/scrcpy-audio-forwarder-start-after-video-connect-36cb35.md",
+    "keys": [
+     "startBackgroundAudio",
+     "isConnected",
+     "killOrphanAudioProcesses",
+     "nullDevice",
+     "standardOutput",
+     "standardError",
+     "tls_port"
+    ],
+    "topics": [
+     "mirror service",
+     "audio forwarder",
+     "scrcpy client",
+     "adb service",
+     "device discovery"
+    ]
+   }
+  ],
+  "Sources/AndOnMac/Services/ScrcpyClient.swift": [
+   {
+    "id": "8d621712-0cf1-444e-9321-a78f99b7b66f",
+    "severity": "high",
+    "summary": "Decoded scrcpy frames arrive continuously: coalesce them to the latest image, observe frame-derived state only in leaf views, and never re-bind callbacks in updateNSView.",
+    "file": ".codela/lessons/keep-per-frame-video-work-out-of-swiftui-parents-a-7821b1.md",
+    "keys": [
+     "updateNSView",
+     "bindFrameCallback",
+     "decoderLock",
+     "isRunning",
+     "hasBoundCallback",
+     "sessionGeneration",
+     "knownDevices",
+     "lastKnownWifiIP",
+     "nsView.bindFrameCallback",
+     "pendingImage",
+     "readRawVideoStream",
+     "generation"
+    ],
+    "topics": [
+     "phone mirror",
+     "ambilight palette",
+     "video decoder",
+     "device switch",
+     "device frames"
+    ]
+   },
+   {
+    "id": "8a8f0b2c-ba43-4180-89f3-e0c01ee09d84",
+    "severity": "medium",
+    "summary": "Start the scrcpy audio forwarder only after the video/control session connects, so two scrcpy-server pushes don't contend on one ADB transport.",
+    "file": ".codela/lessons/scrcpy-audio-forwarder-start-after-video-connect-36cb35.md",
+    "keys": [
+     "startBackgroundAudio",
+     "isConnected",
+     "killOrphanAudioProcesses",
+     "nullDevice",
+     "standardOutput",
+     "standardError",
+     "tls_port"
+    ],
+    "topics": [
+     "mirror service",
+     "audio forwarder",
+     "scrcpy client",
+     "adb service",
+     "device discovery"
+    ]
+   }
+  ],
+  "Sources/AndOnMac/UI/DeviceFrames/AmbilightEngine.swift": [
+   {
+    "id": "8d621712-0cf1-444e-9321-a78f99b7b66f",
+    "severity": "high",
+    "summary": "Decoded scrcpy frames arrive continuously: coalesce them to the latest image, observe frame-derived state only in leaf views, and never re-bind callbacks in updateNSView.",
+    "file": ".codela/lessons/keep-per-frame-video-work-out-of-swiftui-parents-a-7821b1.md",
+    "keys": [
+     "updateNSView",
+     "bindFrameCallback",
+     "decoderLock",
+     "isRunning",
+     "hasBoundCallback",
+     "sessionGeneration",
+     "knownDevices",
+     "lastKnownWifiIP",
+     "nsView.bindFrameCallback",
+     "pendingImage",
+     "readRawVideoStream",
+     "generation"
+    ],
+    "topics": [
+     "phone mirror",
+     "ambilight palette",
+     "video decoder",
+     "device switch",
+     "device frames"
+    ]
+   }
+  ],
+  "Sources/AndOnMac/UI/DeviceFrames/DeviceFrameRenderer.swift": [
+   {
+    "id": "8d621712-0cf1-444e-9321-a78f99b7b66f",
+    "severity": "high",
+    "summary": "Decoded scrcpy frames arrive continuously: coalesce them to the latest image, observe frame-derived state only in leaf views, and never re-bind callbacks in updateNSView.",
+    "file": ".codela/lessons/keep-per-frame-video-work-out-of-swiftui-parents-a-7821b1.md",
+    "keys": [
+     "updateNSView",
+     "bindFrameCallback",
+     "decoderLock",
+     "isRunning",
+     "hasBoundCallback",
+     "sessionGeneration",
+     "knownDevices",
+     "lastKnownWifiIP",
+     "nsView.bindFrameCallback",
+     "pendingImage",
+     "readRawVideoStream",
+     "generation"
+    ],
+    "topics": [
+     "phone mirror",
+     "ambilight palette",
+     "video decoder",
+     "device switch",
+     "device frames"
+    ]
+   }
+  ],
+  "Sources/AndOnMac/Views/PhoneMirrorFrameView.swift": [
+   {
+    "id": "8d621712-0cf1-444e-9321-a78f99b7b66f",
+    "severity": "high",
+    "summary": "Decoded scrcpy frames arrive continuously: coalesce them to the latest image, observe frame-derived state only in leaf views, and never re-bind callbacks in updateNSView.",
+    "file": ".codela/lessons/keep-per-frame-video-work-out-of-swiftui-parents-a-7821b1.md",
+    "keys": [
+     "updateNSView",
+     "bindFrameCallback",
+     "decoderLock",
+     "isRunning",
+     "hasBoundCallback",
+     "sessionGeneration",
+     "knownDevices",
+     "lastKnownWifiIP",
+     "nsView.bindFrameCallback",
+     "pendingImage",
+     "readRawVideoStream",
+     "generation"
+    ],
+    "topics": [
+     "phone mirror",
+     "ambilight palette",
+     "video decoder",
+     "device switch",
+     "device frames"
+    ]
+   }
+  ],
+  "Sources/AndOnMac/Views/ScrcpyVideoView.swift": [
+   {
+    "id": "8d621712-0cf1-444e-9321-a78f99b7b66f",
+    "severity": "high",
+    "summary": "Decoded scrcpy frames arrive continuously: coalesce them to the latest image, observe frame-derived state only in leaf views, and never re-bind callbacks in updateNSView.",
+    "file": ".codela/lessons/keep-per-frame-video-work-out-of-swiftui-parents-a-7821b1.md",
+    "keys": [
+     "updateNSView",
+     "bindFrameCallback",
+     "decoderLock",
+     "isRunning",
+     "hasBoundCallback",
+     "sessionGeneration",
+     "knownDevices",
+     "lastKnownWifiIP",
+     "nsView.bindFrameCallback",
+     "pendingImage",
+     "readRawVideoStream",
+     "generation"
+    ],
+    "topics": [
+     "phone mirror",
+     "ambilight palette",
+     "video decoder",
+     "device switch",
+     "device frames"
+    ]
+   }
+  ],
+  "Sources/AndOnMac/Views/WirelessPairingView.swift": [
+   {
+    "id": "99f8ef88-1911-40ee-84ee-035ce8c7412c",
+    "severity": "medium",
+    "summary": "Wireless ADB pairing (pairDevice with host, port and 6-digit code) can hang indefinitely; always bound it with a short timeout (the fix uses 6s).",
+    "file": ".codela/lessons/wireless-adb-pairing-needs-a-hard-timeout-fdd4d3.md",
+    "keys": [
+     "pairDevice",
+     "appState",
+     "isProcessing"
+    ],
+    "topics": [
+     "wireless pairing",
+     "pairing dialog",
+     "app state",
+     "adb service",
+     "notification service"
+    ]
+   }
+  ]
+ },
  "report": "cdc_Yzg4ODRiYmEtNjI1My00YzNiLTk5ZTktMDc4YzVhMzE0ZmRifHYwdmFsMHgvYW5kb25tYWM.3b505a1355528d192570c394ce6d1b89"
 }

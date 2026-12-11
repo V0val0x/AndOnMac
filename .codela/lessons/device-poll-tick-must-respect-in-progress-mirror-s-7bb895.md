@@ -2,7 +2,7 @@
 
 # Device poll tick must respect in-progress mirror startup and not repeat disruptive adb commands [high]
 
-Mirror startup takes 1-3s before isMirroring is true; poll-driven UI sync must honor isStarting, and `adb tcpip` (restarts adbd) runs once per device.
+Mirror startup takes several seconds before isMirroring is true; poll-driven UI sync must honor isStarting, and `adb tcpip` (restarts adbd) runs once per device.
 
 ## What went wrong
 AppState's device-poll handler set `isMirroring` from `MirrorService.shared.isMirroring` on every tick. Between `startMirroring` and the first ScrcpyClient session callback (server push plus socket handshake, 1-3s per the fix's comment), that value is still false. So the poll flipped the UI back to standby, and a second click on toggle spawned a duplicate session. The same poll path also ran `adb tcpip 5555` for USB devices on every tick, with no guard. Per the fix's comment, that restarts adbd on the phone and drops Wireless Debugging and any live session. Startup had more gaps: the previous session's `onSessionStateChanged` callback stayed attached during teardown, so it could fire a stale 'session ended' into the new session. A failed start also left a half-started server/forward behind. The fix adds a lock-protected `isStarting` flag, set at start and cleared on the first state callback, on errors and on stop. The poll sync and `toggleMirroring` both treat `isStarting` like mirroring. The old callback is detached before `stopMirroring()`, and a failed start is torn down. `enableTcpIp` is gated to once per device serial per app session and skipped while mirroring.
@@ -12,7 +12,7 @@ Users saw the mirror screen jump back to standby while it was still connecting. 
 
 ## Evidence
 - Commit message: 'fix(mirror): prevent startup race condition'
-- Diff comment in AppState: 'Do not override the UI state while a session is still starting up (server push + socket handshake takes 1-3s); otherwise the screen flips back to standby and a second click spawns a duplicate session.'
+- Diff comment in AppState: 'Do not override the UI state while a session is still starting up (server push + socket handshake takes several seconds); otherwise the screen flips back to standby and a second click spawns a duplicate session.'
 - `let mirrorActive = MirrorService.shared.isMirroring` changed to `isMirroring || MirrorService.shared.isStarting`
 - Diff comment: '`adb tcpip` restarts adbd on the phone (drops Wireless Debugging and any live session), so it must run at most once per device per app session — never on every poll tick.' The fix adds the `tcpipPromotedSerials` guard and `!isMirroring`.
 - MirrorService now sets `onSessionStateChanged = nil` before `stopMirroring()`, with the comment 'cannot fire a stale "session ended" into the new session'
