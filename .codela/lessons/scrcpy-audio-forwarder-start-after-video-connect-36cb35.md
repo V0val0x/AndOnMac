@@ -31,3 +31,6 @@ Starting two scrcpy-server sessions on one device at once makes them fight over 
 - Sequence dependent scrcpy sessions: start the secondary session (e.g. audio) only after the primary video/control session reports connected, and skip it if that connection failed.
 - Run Process.waitUntilExit-style work on a background queue. Only wait synchronously when already off the main actor and the next step depends on it.
 - Send unneeded stdout/stderr to FileHandle.nullDevice rather than creating Pipes that are never read.
+
+## Check before you finish
+Answer from your diff; if the answer is no, fix it first: Does this change start any second scrcpy or scrcpy-server session only after the primary session reports connected, and avoid Pipes that are never read? (session connected → start audio)

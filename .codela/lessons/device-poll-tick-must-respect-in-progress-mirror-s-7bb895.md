@@ -34,3 +34,6 @@ Users saw the mirror screen jump back to standby while it was still connecting. 
 - Detach the previous session's state callback before tearing that session down, so teardown events cannot reach the new session.
 - On start failure, fully tear down any half-started server, forward or audio helper before reporting termination.
 - Guard disruptive ADB commands like `adb tcpip` so they run at most once per device per app session, and never while mirroring is active.
+
+## Check before you finish
+Answer from your diff; if the answer is no, fix it first: Does my diff keep the device-poll sync from overriding UI state while startup is in progress, and gate any repeated adb tcpip call to once per device? (poll during starting → still active)
