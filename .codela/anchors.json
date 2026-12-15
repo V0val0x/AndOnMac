@@ -26,7 +26,8 @@
      "mirror screen",
      "wireless debugging",
      "adb tcpip"
-    ]
+    ],
+    "check": "Does my diff keep the device-poll sync from overriding UI state while startup is in progress, and gate any repeated adb tcpip call to once per device? (poll during starting → still active)"
    }
   ],
   "Sources/AndOnMac/Models/AppState.swift": [
@@ -54,7 +55,8 @@
      "mirror screen",
      "wireless debugging",
      "adb tcpip"
-    ]
+    ],
+    "check": "Does my diff keep the device-poll sync from overriding UI state while startup is in progress, and gate any repeated adb tcpip call to once per device? (poll during starting → still active)"
    },
    {
     "id": "8d621712-0cf1-444e-9321-a78f99b7b66f",
@@ -84,6 +86,56 @@
     ]
    },
    {
+    "id": "1dbe3548-2c14-4bdd-8269-93e21aa6859b",
+    "severity": "medium",
+    "summary": "Don't auto-connect from mDNS discovery callbacks or promote USB devices to wireless by default; reconnect only opted-in known devices, throttled, preferring the mDNS port.",
+    "file": ".codela/lessons/unsolicited-wireless-adb-auto-connects-from-discov-8e5a4f.md",
+    "keys": [
+     "mDNS",
+     "autoWirelessPromote",
+     "DiscoveryService.onConnectFound",
+     "connectPaired",
+     "devices",
+     "attemptAutoWifiReconnect",
+     "lastKnownWifiIP",
+     "fix",
+     "autoConnect",
+     "onConnectFound",
+     "isEmpty",
+     "getConnectPort"
+    ],
+    "topics": [
+     "wireless adb",
+     "usb connection",
+     "device discovery",
+     "auto reconnect"
+    ]
+   },
+   {
+    "id": "fabedd66-6d38-471b-a19d-b6463b46f842",
+    "severity": "medium",
+    "summary": "On gestural-nav Android, KEYCODE_APP_SWITCH (187) is ignored; check `settings get secure navigation_mode` and inject a bottom swipe-up-and-hold instead.",
+    "file": ".codela/lessons/injected-keycode-app-switch-is-ignored-on-gestural-d02ff6.md",
+    "keys": [
+     "KEYCODE_APP_SWITCH",
+     "ScrcpyClient.shared.sendKeycode",
+     "triggerAppSwitch",
+     "performEdgeGesture",
+     "sendAppSwitch",
+     "navigation_mode",
+     "timeoutSeconds",
+     "pointerId",
+     "deviceWidth",
+     "deviceHeight"
+    ],
+    "topics": [
+     "app switcher",
+     "gesture navigation",
+     "touch injection",
+     "home bar"
+    ]
+   },
+   {
     "id": "99f8ef88-1911-40ee-84ee-035ce8c7412c",
     "severity": "medium",
     "summary": "Wireless ADB pairing (pairDevice with host, port and 6-digit code) can hang indefinitely; always bound it with a short timeout (the fix uses 6s).",
@@ -99,7 +151,8 @@
      "app state",
      "adb service",
      "notification service"
-    ]
+    ],
+    "check": "Does every wireless ADB pairing or connect call in my diff run under a short timeout that is treated as failure and always resets the processing state?"
    }
   ],
   "Sources/AndOnMac/Services/ADBService.swift": [
@@ -122,6 +175,31 @@
      "shell commands",
      "file pushes",
      "dependency check"
+    ],
+    "check": "Does every Process I spawn start reading both stdout and stderr pipes concurrently right after run(), before waitUntilExit()? (no reader before wait → fail)"
+   },
+   {
+    "id": "fabedd66-6d38-471b-a19d-b6463b46f842",
+    "severity": "medium",
+    "summary": "On gestural-nav Android, KEYCODE_APP_SWITCH (187) is ignored; check `settings get secure navigation_mode` and inject a bottom swipe-up-and-hold instead.",
+    "file": ".codela/lessons/injected-keycode-app-switch-is-ignored-on-gestural-d02ff6.md",
+    "keys": [
+     "KEYCODE_APP_SWITCH",
+     "ScrcpyClient.shared.sendKeycode",
+     "triggerAppSwitch",
+     "performEdgeGesture",
+     "sendAppSwitch",
+     "navigation_mode",
+     "timeoutSeconds",
+     "pointerId",
+     "deviceWidth",
+     "deviceHeight"
+    ],
+    "topics": [
+     "app switcher",
+     "gesture navigation",
+     "touch injection",
+     "home bar"
     ]
    },
    {
@@ -140,7 +218,30 @@
      "app state",
      "adb service",
      "notification service"
-    ]
+    ],
+    "check": "Does every wireless ADB pairing or connect call in my diff run under a short timeout that is treated as failure and always resets the processing state?"
+   }
+  ],
+  "Sources/AndOnMac/Services/AndroidAppLauncherService.swift": [
+   {
+    "id": "a9a0ba08-3303-4722-8a60-fb85fd67e1a5",
+    "severity": "medium",
+    "summary": "`cmd package list packages -3` omits pre-installed apps like YouTube; list launchable apps via `query-activities` MAIN/LAUNCHER, and give the menu bar ScrollView explicit height.",
+    "file": ".codela/lessons/app-launcher-list-packages-3-hides-system-apps-men-ae79ba.md",
+    "keys": [
+     "query-activities",
+     "fetchInstalledApps",
+     "frame",
+     "maxHeight",
+     "installedApps",
+     "isEmpty"
+    ],
+    "topics": [
+     "app launcher",
+     "menu bar",
+     "app search"
+    ],
+    "check": "Does my diff enumerate launchable apps via query-activities MAIN/LAUNCHER instead of the `-3` filter, and keep 'not loaded' distinct from 'no search matches'?"
    }
   ],
   "Sources/AndOnMac/Services/ConnectionManager/RouterlessBypassService.swift": [
@@ -163,7 +264,8 @@
      "shell commands",
      "file pushes",
      "dependency check"
-    ]
+    ],
+    "check": "Does every Process I spawn start reading both stdout and stderr pipes concurrently right after run(), before waitUntilExit()? (no reader before wait → fail)"
    }
   ],
   "Sources/AndOnMac/Services/DependencyService.swift": [
@@ -186,7 +288,8 @@
      "shell commands",
      "file pushes",
      "dependency check"
-    ]
+    ],
+    "check": "Does every Process I spawn start reading both stdout and stderr pipes concurrently right after run(), before waitUntilExit()? (no reader before wait → fail)"
    }
   ],
   "Sources/AndOnMac/Services/MirrorService.swift": [
@@ -209,7 +312,8 @@
      "shell commands",
      "file pushes",
      "dependency check"
-    ]
+    ],
+    "check": "Does every Process I spawn start reading both stdout and stderr pipes concurrently right after run(), before waitUntilExit()? (no reader before wait → fail)"
    },
    {
     "id": "f6d54fd4-e5ab-4cd9-baca-0b1b3029b765",
@@ -235,7 +339,45 @@
      "mirror screen",
      "wireless debugging",
      "adb tcpip"
-    ]
+    ],
+    "check": "Does my diff keep the device-poll sync from overriding UI state while startup is in progress, and gate any repeated adb tcpip call to once per device? (poll during starting → still active)"
+   },
+   {
+    "id": "c6124ecb-764d-4964-9daa-967a7b263573",
+    "severity": "medium",
+    "summary": "MirrorService.startBackgroundAudio must call stopBackgroundAudio() first; otherwise a repeated start leaves the previous scrcpy audio forwarder process running beside the new one.",
+    "file": ".codela/lessons/stop-the-existing-scrcpy-audio-forwarder-before-sp-62fdd0.md",
+    "keys": [
+     "startBackgroundAudio",
+     "stopBackgroundAudio",
+     "scrcpyPath"
+    ],
+    "topics": [
+     "audio forwarding",
+     "screen mirroring",
+     "scrcpy processes"
+    ],
+    "check": "Does startBackgroundAudio call stopBackgroundAudio() as its first statement, before any early return or new process spawn? (a start called twice leaves one forwarder running)"
+   },
+   {
+    "id": "30799963-a9e6-4e41-9ad6-b6a75eb0c9df",
+    "severity": "medium",
+    "summary": "MirrorService's pkill cleanup is registered with ProcessLifecycleManager; always wait for it to exit inside the background work, or tracking ends early.",
+    "file": ".codela/lessons/wait-for-tracked-pkill-to-exit-before-unregisterin-2478c5.md",
+    "keys": [
+     "work",
+     "pkill.waitUntilExit",
+     "waitUntilExit",
+     "pkill.run",
+     "pkill.isRunning",
+     "ProcessLifecycleManager.shared.unregister"
+    ],
+    "topics": [
+     "mirror cleanup",
+     "process lifecycle",
+     "watchdog"
+    ],
+    "check": "Does every helper Process launched in the changed code get waited on (waitUntilExit or isRunning) before its ProcessLifecycleManager unregister runs, regardless of any fire-and-forget flag?"
    },
    {
     "id": "8a8f0b2c-ba43-4180-89f3-e0c01ee09d84",
@@ -257,7 +399,8 @@
      "scrcpy client",
      "adb service",
      "device discovery"
-    ]
+    ],
+    "check": "Does this change start any second scrcpy or scrcpy-server session only after the primary session reports connected, and avoid Pipes that are never read? (session connected → start audio)"
    }
   ],
   "Sources/AndOnMac/Services/ScrcpyClient.swift": [
@@ -289,6 +432,79 @@
     ]
    },
    {
+    "id": "fa63888c-6dbe-41e5-a657-efcf2635180c",
+    "severity": "medium",
+    "summary": "turn_screen_off=true is not a valid scrcpy-server 5.0.1 option; turn the screen off with control message type 10 (mode 0) after connect.",
+    "file": ".codela/lessons/scrcpy-screen-off-must-use-the-type-set-screen-pow-da2912.md",
+    "keys": [
+     "turn_screen_off",
+     "turnScreenOff",
+     "setScreenPowerMode",
+     "TYPE_SET_SCREEN_POWER_MODE",
+     "POWER_MODE_OFF",
+     "POWER_MODE_NORMAL",
+     "serverArgs",
+     "sendControlMessage",
+     "asyncAfter"
+    ],
+    "topics": [
+     "screen mirroring",
+     "scrcpy control",
+     "screen off"
+    ],
+    "check": "Does this change pass turn_screen_off or any other new option to the scrcpy-server launch arguments instead of sending a TYPE_SET_SCREEN_POWER_MODE (type 10) control message after connect?"
+   },
+   {
+    "id": "fb02da94-e0f8-4273-a452-aec157f940f6",
+    "severity": "medium",
+    "summary": "scrcpy TYPE_INJECT_TEXT drops non-ASCII (e.g. Cyrillic) text, so paste it via TYPE_SET_CLIPBOARD; match Cmd shortcuts by hardware keyCode, not characters.",
+    "file": ".codela/lessons/non-ascii-text-and-cmd-shortcuts-on-non-latin-layo-1fd874.md",
+    "keys": [
+     "TYPE_INJECT_TEXT",
+     "TYPE_SET_CLIPBOARD",
+     "keyCode",
+     "sendText",
+     "setClipboardText",
+     "charactersIgnoringModifiers",
+     "keyCodes",
+     "KEYCODE_A",
+     "metaState",
+     "shouldUseClipboardPaste",
+     "clipboardSequence",
+     "/8/7/0/36"
+    ],
+    "topics": [
+     "keyboard input",
+     "clipboard sync",
+     "phone mirroring",
+     "keyboard shortcuts"
+    ]
+   },
+   {
+    "id": "fabedd66-6d38-471b-a19d-b6463b46f842",
+    "severity": "medium",
+    "summary": "On gestural-nav Android, KEYCODE_APP_SWITCH (187) is ignored; check `settings get secure navigation_mode` and inject a bottom swipe-up-and-hold instead.",
+    "file": ".codela/lessons/injected-keycode-app-switch-is-ignored-on-gestural-d02ff6.md",
+    "keys": [
+     "KEYCODE_APP_SWITCH",
+     "ScrcpyClient.shared.sendKeycode",
+     "triggerAppSwitch",
+     "performEdgeGesture",
+     "sendAppSwitch",
+     "navigation_mode",
+     "timeoutSeconds",
+     "pointerId",
+     "deviceWidth",
+     "deviceHeight"
+    ],
+    "topics": [
+     "app switcher",
+     "gesture navigation",
+     "touch injection",
+     "home bar"
+    ]
+   },
+   {
     "id": "8a8f0b2c-ba43-4180-89f3-e0c01ee09d84",
     "severity": "medium",
     "summary": "Start the scrcpy audio forwarder only after the video/control session connects, so two scrcpy-server pushes don't contend on one ADB transport.",
@@ -308,7 +524,8 @@
      "scrcpy client",
      "adb service",
      "device discovery"
-    ]
+    ],
+    "check": "Does this change start any second scrcpy or scrcpy-server session only after the primary session reports connected, and avoid Pipes that are never read? (session connected → start audio)"
    }
   ],
   "Sources/AndOnMac/UI/DeviceFrames/AmbilightEngine.swift": [
@@ -369,6 +586,28 @@
     ]
    }
   ],
+  "Sources/AndOnMac/Views/MenuBarView.swift": [
+   {
+    "id": "a9a0ba08-3303-4722-8a60-fb85fd67e1a5",
+    "severity": "medium",
+    "summary": "`cmd package list packages -3` omits pre-installed apps like YouTube; list launchable apps via `query-activities` MAIN/LAUNCHER, and give the menu bar ScrollView explicit height.",
+    "file": ".codela/lessons/app-launcher-list-packages-3-hides-system-apps-men-ae79ba.md",
+    "keys": [
+     "query-activities",
+     "fetchInstalledApps",
+     "frame",
+     "maxHeight",
+     "installedApps",
+     "isEmpty"
+    ],
+    "topics": [
+     "app launcher",
+     "menu bar",
+     "app search"
+    ],
+    "check": "Does my diff enumerate launchable apps via query-activities MAIN/LAUNCHER instead of the `-3` filter, and keep 'not loaded' distinct from 'no search matches'?"
+   }
+  ],
   "Sources/AndOnMac/Views/PhoneMirrorFrameView.swift": [
    {
     "id": "8d621712-0cf1-444e-9321-a78f99b7b66f",
@@ -396,6 +635,57 @@
      "device switch",
      "device frames"
     ]
+   },
+   {
+    "id": "7c91a064-405f-415a-ab50-e04e71be41c9",
+    "severity": "medium",
+    "summary": "In PhoneMirrorFrameView, SwiftUI tap/drag gestures on the Home bar missed clicks and upward drags; an AppKit NSView fixed it (mouseDownCanMoveWindow false, acceptsFirstMouse true).",
+    "file": ".codela/lessons/home-bar-interaction-in-the-phone-mirror-frame-nee-263b39.md",
+    "keys": [
+     "mouseDownCanMoveWindow",
+     "acceptsFirstMouse",
+     "onTapGesture",
+     "highPriorityGesture",
+     "onHover",
+     "NonDraggableAreaRepresentable",
+     "HomeBarInteractiveNSView",
+     "NSTrackingArea",
+     "mouseDown",
+     "trackEvents",
+     "leftMouseDragged",
+     "leftMouseUp"
+    ],
+    "topics": [
+     "home bar",
+     "phone mirror frame",
+     "edge swipe gestures"
+    ],
+    "check": "Does this change keep Home bar clicks and drags in an AppKit NSView with mouseDownCanMoveWindow false and acceptsFirstMouse true, not SwiftUI gestures? (no SwiftUI tap/drag on the bar → yes)"
+   },
+   {
+    "id": "4ef16a23-dba4-4235-95b4-e431a7421d3a",
+    "severity": "low",
+    "summary": "Two-finger trackpad gestures must be finalized, not discarded, when momentumPhase becomes non-empty (fingers lifted) or phase-less scroll events stop.",
+    "file": ".codela/lessons/trackpad-swipe-gestures-must-finalize-when-macos-m-1f40ab.md",
+    "keys": [
+     "momentumPhase",
+     "scrollWheel",
+     "isDirectionInvertedFromDevice",
+     "isBottomScrollHomeTracking",
+     "bottomScrollAccumulatedUp",
+     "macOS",
+     "finishIfNeeded",
+     "horizontalTrackpadFingerDelta",
+     "scrollingDeltaX",
+     "shouldTriggerScrollHome"
+    ],
+    "topics": [
+     "trackpad gestures",
+     "home gesture",
+     "app switcher",
+     "screen mirroring"
+    ],
+    "check": "Before a trackpad gesture resets its state on the first non-empty momentumPhase, does my diff finalize the gesture (firing its action if the threshold was met) and cancel its idle and hold timers?"
    }
   ],
   "Sources/AndOnMac/Views/ScrcpyVideoView.swift": [
@@ -425,6 +715,107 @@
      "device switch",
      "device frames"
     ]
+   },
+   {
+    "id": "fb02da94-e0f8-4273-a452-aec157f940f6",
+    "severity": "medium",
+    "summary": "scrcpy TYPE_INJECT_TEXT drops non-ASCII (e.g. Cyrillic) text, so paste it via TYPE_SET_CLIPBOARD; match Cmd shortcuts by hardware keyCode, not characters.",
+    "file": ".codela/lessons/non-ascii-text-and-cmd-shortcuts-on-non-latin-layo-1fd874.md",
+    "keys": [
+     "TYPE_INJECT_TEXT",
+     "TYPE_SET_CLIPBOARD",
+     "keyCode",
+     "sendText",
+     "setClipboardText",
+     "charactersIgnoringModifiers",
+     "keyCodes",
+     "KEYCODE_A",
+     "metaState",
+     "shouldUseClipboardPaste",
+     "clipboardSequence",
+     "/8/7/0/36"
+    ],
+    "topics": [
+     "keyboard input",
+     "clipboard sync",
+     "phone mirroring",
+     "keyboard shortcuts"
+    ]
+   },
+   {
+    "id": "7c91a064-405f-415a-ab50-e04e71be41c9",
+    "severity": "medium",
+    "summary": "In PhoneMirrorFrameView, SwiftUI tap/drag gestures on the Home bar missed clicks and upward drags; an AppKit NSView fixed it (mouseDownCanMoveWindow false, acceptsFirstMouse true).",
+    "file": ".codela/lessons/home-bar-interaction-in-the-phone-mirror-frame-nee-263b39.md",
+    "keys": [
+     "mouseDownCanMoveWindow",
+     "acceptsFirstMouse",
+     "onTapGesture",
+     "highPriorityGesture",
+     "onHover",
+     "NonDraggableAreaRepresentable",
+     "HomeBarInteractiveNSView",
+     "NSTrackingArea",
+     "mouseDown",
+     "trackEvents",
+     "leftMouseDragged",
+     "leftMouseUp"
+    ],
+    "topics": [
+     "home bar",
+     "phone mirror frame",
+     "edge swipe gestures"
+    ],
+    "check": "Does this change keep Home bar clicks and drags in an AppKit NSView with mouseDownCanMoveWindow false and acceptsFirstMouse true, not SwiftUI gestures? (no SwiftUI tap/drag on the bar → yes)"
+   },
+   {
+    "id": "fabedd66-6d38-471b-a19d-b6463b46f842",
+    "severity": "medium",
+    "summary": "On gestural-nav Android, KEYCODE_APP_SWITCH (187) is ignored; check `settings get secure navigation_mode` and inject a bottom swipe-up-and-hold instead.",
+    "file": ".codela/lessons/injected-keycode-app-switch-is-ignored-on-gestural-d02ff6.md",
+    "keys": [
+     "KEYCODE_APP_SWITCH",
+     "ScrcpyClient.shared.sendKeycode",
+     "triggerAppSwitch",
+     "performEdgeGesture",
+     "sendAppSwitch",
+     "navigation_mode",
+     "timeoutSeconds",
+     "pointerId",
+     "deviceWidth",
+     "deviceHeight"
+    ],
+    "topics": [
+     "app switcher",
+     "gesture navigation",
+     "touch injection",
+     "home bar"
+    ]
+   },
+   {
+    "id": "4ef16a23-dba4-4235-95b4-e431a7421d3a",
+    "severity": "low",
+    "summary": "Two-finger trackpad gestures must be finalized, not discarded, when momentumPhase becomes non-empty (fingers lifted) or phase-less scroll events stop.",
+    "file": ".codela/lessons/trackpad-swipe-gestures-must-finalize-when-macos-m-1f40ab.md",
+    "keys": [
+     "momentumPhase",
+     "scrollWheel",
+     "isDirectionInvertedFromDevice",
+     "isBottomScrollHomeTracking",
+     "bottomScrollAccumulatedUp",
+     "macOS",
+     "finishIfNeeded",
+     "horizontalTrackpadFingerDelta",
+     "scrollingDeltaX",
+     "shouldTriggerScrollHome"
+    ],
+    "topics": [
+     "trackpad gestures",
+     "home gesture",
+     "app switcher",
+     "screen mirroring"
+    ],
+    "check": "Before a trackpad gesture resets its state on the first non-empty momentumPhase, does my diff finalize the gesture (firing its action if the threshold was met) and cancel its idle and hold timers?"
    }
   ],
   "Sources/AndOnMac/Views/WirelessPairingView.swift": [
@@ -444,7 +835,99 @@
      "app state",
      "adb service",
      "notification service"
+    ],
+    "check": "Does every wireless ADB pairing or connect call in my diff run under a short timeout that is treated as failure and always resets the processing state?"
+   }
+  ],
+  "Sources/AndroidShadowGraphKit/Transport/DaemonTCPClient.swift": [
+   {
+    "id": "077eaa82-ca36-45d6-a001-1477f798514e",
+    "severity": "medium",
+    "summary": "In DaemonTCPClient, `try? await Task.sleep` ends early on cancel. Guard on Task.isCancelled after it, and check cancellation before registering a pending-input continuation.",
+    "file": ".codela/lessons/swift-input-waiter-cancellation-try-task-sleep-tim-38465a.md",
+    "keys": [
+     "isCancelled",
+     "sendInputAndAwait",
+     "pendingInputWaiters",
+     "failPendingInput",
+     "inputTimeout",
+     "Task.checkCancellation",
+     "Task.isCancelled",
+     "prevEventTime",
+     "downTime",
+     "isStopped",
+     "withCheckedThrowingContinuation",
+     "currentThread"
+    ],
+    "topics": [
+     "daemon input",
+     "mcp tools",
+     "tcp transport"
     ]
+   }
+  ],
+  "android-daemon/src/main/kotlin/com/shadowgraph/daemon/input/InputInjector.kt": [
+   {
+    "id": "077eaa82-ca36-45d6-a001-1477f798514e",
+    "severity": "medium",
+    "summary": "In DaemonTCPClient, `try? await Task.sleep` ends early on cancel. Guard on Task.isCancelled after it, and check cancellation before registering a pending-input continuation.",
+    "file": ".codela/lessons/swift-input-waiter-cancellation-try-task-sleep-tim-38465a.md",
+    "keys": [
+     "isCancelled",
+     "sendInputAndAwait",
+     "pendingInputWaiters",
+     "failPendingInput",
+     "inputTimeout",
+     "Task.checkCancellation",
+     "Task.isCancelled",
+     "prevEventTime",
+     "downTime",
+     "isStopped",
+     "withCheckedThrowingContinuation",
+     "currentThread"
+    ],
+    "topics": [
+     "daemon input",
+     "mcp tools",
+     "tcp transport"
+    ]
+   }
+  ],
+  "android-daemon/src/main/kotlin/com/shadowgraph/daemon/transport/ClientSession.kt": [
+   {
+    "id": "36c04af0-239e-4ab4-9fd5-78e4b4ab498e",
+    "severity": "medium",
+    "summary": "ClientSession's outbound queue also holds control frames (hello/pong); when a snapshot supersedes stale data, remove only diffs/snapshots, never queue.clear().",
+    "file": ".codela/lessons/snapshot-enqueue-in-clientsession-must-not-clear-q-7147c6.md",
+    "keys": [
+     "removeIf",
+     "isDiff",
+     "isSnapshot",
+     "queue.clear"
+    ],
+    "topics": [
+     "daemon transport",
+     "client session",
+     "snapshot resync",
+     "control frames"
+    ]
+   },
+   {
+    "id": "1feac3d2-da90-4ce2-8d11-2adb5eaec94b",
+    "severity": "medium",
+    "summary": "In ClientSession, queue.offer(snapshot) can return false; clear needsResync/set broadcastReady only on success, else keep needsResync true so diffs stay blocked.",
+    "file": ".codela/lessons/only-clear-the-resync-flag-after-the-snapshot-fram-5cf1a5.md",
+    "keys": [
+     "needsResync",
+     "broadcastReady"
+    ],
+    "topics": [
+     "daemon transport",
+     "client session",
+     "snapshot resync",
+     "frame queue"
+    ],
+    "check": "Does my diff clear needsResync or set broadcastReady only inside a branch where queue.offer(snapshot) returned true? (offer returns false → needsResync stays true)"
    }
   ]
  },

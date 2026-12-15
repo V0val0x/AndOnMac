@@ -28,3 +28,6 @@ If the phone's wireless-debugging endpoint is unreachable, stale or never answer
 - Wrap wireless pairing/connect calls in a short timeout and treat expiry as a failure with a clear status message
 - Make sure the awaiting UI always leaves its processing state (reset isProcessing) on success, failure or timeout
 - On timeout, terminate the underlying operation rather than leaving it running in the background
+
+## Check before you finish
+Answer from your diff; if the answer is no, fix it first: Does every wireless ADB pairing or connect call in my diff run under a short timeout that is treated as failure and always resets the processing state?

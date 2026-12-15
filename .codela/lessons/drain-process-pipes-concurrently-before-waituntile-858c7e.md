@@ -30,3 +30,6 @@ ADBService.execute wraps every adb call in a continuation. If the child process 
 - Wait for both the process exit and the completion of all pipe reads before resuming the continuation
 - Always drain stderr even when you expect success, so a full stderr pipe cannot block the child
 - Clear readabilityHandler after the process ends and on launch errors
+
+## Check before you finish
+Answer from your diff; if the answer is no, fix it first: Does every Process I spawn start reading both stdout and stderr pipes concurrently right after run(), before waitUntilExit()? (no reader before wait → fail)
