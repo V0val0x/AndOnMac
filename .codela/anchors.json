@@ -83,7 +83,8 @@
      "video decoder",
      "device switch",
      "device frames"
-    ]
+    ],
+    "check": "Does my diff avoid re-binding frame callbacks in updateNSView on every update, and keep per-frame state observed only in leaf views rather than parents?"
    },
    {
     "id": "1dbe3548-2c14-4bdd-8269-93e21aa6859b",
@@ -109,7 +110,8 @@
      "usb connection",
      "device discovery",
      "auto reconnect"
-    ]
+    ],
+    "check": "Does this diff leave discovery callbacks only caching the IP and port, with background reconnects limited to opted-in known devices and throttled? (no auto-connect from discovery → yes)"
    },
    {
     "id": "fabedd66-6d38-471b-a19d-b6463b46f842",
@@ -133,7 +135,8 @@
      "gesture navigation",
      "touch injection",
      "home bar"
-    ]
+    ],
+    "check": "Does this change send Recents through a synthesized bottom-edge swipe-up-and-hold touch gesture, or keep KEYCODE_APP_SWITCH without checking navigation_mode, which gestural Pixels ignore?"
    },
    {
     "id": "99f8ef88-1911-40ee-84ee-035ce8c7412c",
@@ -200,7 +203,8 @@
      "gesture navigation",
      "touch injection",
      "home bar"
-    ]
+    ],
+    "check": "Does this change send Recents through a synthesized bottom-edge swipe-up-and-hold touch gesture, or keep KEYCODE_APP_SWITCH without checking navigation_mode, which gestural Pixels ignore?"
    },
    {
     "id": "99f8ef88-1911-40ee-84ee-035ce8c7412c",
@@ -429,7 +433,8 @@
      "video decoder",
      "device switch",
      "device frames"
-    ]
+    ],
+    "check": "Does my diff avoid re-binding frame callbacks in updateNSView on every update, and keep per-frame state observed only in leaf views rather than parents?"
    },
    {
     "id": "fa63888c-6dbe-41e5-a657-efcf2635180c",
@@ -478,7 +483,8 @@
      "clipboard sync",
      "phone mirroring",
      "keyboard shortcuts"
-    ]
+    ],
+    "check": "Does sendText route any text containing non-ASCII characters to TYPE_SET_CLIPBOARD with paste enabled instead of TYPE_INJECT_TEXT? (\"привет\" → clipboard, \"abc\" → inject)"
    },
    {
     "id": "fabedd66-6d38-471b-a19d-b6463b46f842",
@@ -502,7 +508,8 @@
      "gesture navigation",
      "touch injection",
      "home bar"
-    ]
+    ],
+    "check": "Does this change send Recents through a synthesized bottom-edge swipe-up-and-hold touch gesture, or keep KEYCODE_APP_SWITCH without checking navigation_mode, which gestural Pixels ignore?"
    },
    {
     "id": "8a8f0b2c-ba43-4180-89f3-e0c01ee09d84",
@@ -554,7 +561,8 @@
      "video decoder",
      "device switch",
      "device frames"
-    ]
+    ],
+    "check": "Does my diff avoid re-binding frame callbacks in updateNSView on every update, and keep per-frame state observed only in leaf views rather than parents?"
    }
   ],
   "Sources/AndOnMac/UI/DeviceFrames/DeviceFrameRenderer.swift": [
@@ -583,7 +591,8 @@
      "video decoder",
      "device switch",
      "device frames"
-    ]
+    ],
+    "check": "Does my diff avoid re-binding frame callbacks in updateNSView on every update, and keep per-frame state observed only in leaf views rather than parents?"
    }
   ],
   "Sources/AndOnMac/Views/MenuBarView.swift": [
@@ -634,7 +643,8 @@
      "video decoder",
      "device switch",
      "device frames"
-    ]
+    ],
+    "check": "Does my diff avoid re-binding frame callbacks in updateNSView on every update, and keep per-frame state observed only in leaf views rather than parents?"
    },
    {
     "id": "7c91a064-405f-415a-ab50-e04e71be41c9",
@@ -714,7 +724,8 @@
      "video decoder",
      "device switch",
      "device frames"
-    ]
+    ],
+    "check": "Does my diff avoid re-binding frame callbacks in updateNSView on every update, and keep per-frame state observed only in leaf views rather than parents?"
    },
    {
     "id": "fb02da94-e0f8-4273-a452-aec157f940f6",
@@ -740,7 +751,8 @@
      "clipboard sync",
      "phone mirroring",
      "keyboard shortcuts"
-    ]
+    ],
+    "check": "Does sendText route any text containing non-ASCII characters to TYPE_SET_CLIPBOARD with paste enabled instead of TYPE_INJECT_TEXT? (\"привет\" → clipboard, \"abc\" → inject)"
    },
    {
     "id": "7c91a064-405f-415a-ab50-e04e71be41c9",
@@ -790,7 +802,8 @@
      "gesture navigation",
      "touch injection",
      "home bar"
-    ]
+    ],
+    "check": "Does this change send Recents through a synthesized bottom-edge swipe-up-and-hold touch gesture, or keep KEYCODE_APP_SWITCH without checking navigation_mode, which gestural Pixels ignore?"
    },
    {
     "id": "4ef16a23-dba4-4235-95b4-e431a7421d3a",
@@ -863,7 +876,8 @@
      "daemon input",
      "mcp tools",
      "tcp transport"
-    ]
+    ],
+    "check": "Does my diff check Task.isCancelled after any try? await Task.sleep before the timeout action, and check cancellation before registering a continuation or sending a command? (already-cancelled task → no waiter registered)"
    }
   ],
   "android-daemon/src/main/kotlin/com/shadowgraph/daemon/input/InputInjector.kt": [
@@ -890,27 +904,34 @@
      "daemon input",
      "mcp tools",
      "tcp transport"
-    ]
+    ],
+    "check": "Does my diff check Task.isCancelled after any try? await Task.sleep before the timeout action, and check cancellation before registering a continuation or sending a command? (already-cancelled task → no waiter registered)"
    }
   ],
   "android-daemon/src/main/kotlin/com/shadowgraph/daemon/transport/ClientSession.kt": [
    {
     "id": "36c04af0-239e-4ab4-9fd5-78e4b4ab498e",
     "severity": "medium",
-    "summary": "ClientSession's outbound queue also holds control frames (hello/pong); when a snapshot supersedes stale data, remove only diffs/snapshots, never queue.clear().",
+    "summary": "ClientSession's outbound queue also holds control frames (hello/pong, input_result, etc.). When a snapshot supersedes stale data, remove only diffs/snapshots/heartbeats; never call queue.clear().",
     "file": ".codela/lessons/snapshot-enqueue-in-clientsession-must-not-clear-q-7147c6.md",
     "keys": [
+     "input_result",
+     "/snapshots/heartbeats",
      "removeIf",
      "isDiff",
      "isSnapshot",
-     "queue.clear"
+     "isHeartbeat",
+     "promotePendingSnapshotLocked",
+     "queue.clear",
+     "secure_screen"
     ],
     "topics": [
      "daemon transport",
      "client session",
      "snapshot resync",
      "control frames"
-    ]
+    ],
+    "check": "Does my diff avoid calling queue.clear() on ClientSession's outbound queue, removing only diff, snapshot and heartbeat frames by type instead? (queue [hello, diff, pong] → [hello, pong])"
    },
    {
     "id": "1feac3d2-da90-4ce2-8d11-2adb5eaec94b",

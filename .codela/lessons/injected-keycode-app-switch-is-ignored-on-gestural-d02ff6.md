@@ -33,3 +33,6 @@ Users on modern gestural-navigation phones pressed the App Switcher shortcut or 
 - Synthesize Recents as a real bottom-edge swipe-up-and-hold: start at the very bottom, move up in several steps, pause at the hold point before lifting so the launcher commits to Overview.
 - Serialize the injected gesture on its own queue with an in-flight guard, and abort if the scrcpy session generation changes or the client disconnects mid-gesture.
 - Clamp injected pixel coordinates to width-1/height-1 rather than multiplying a normalized 1.0 by the full size.
+
+## Check before you finish
+Answer from your diff; if the answer is no, fix it first: Does this change send Recents through a synthesized bottom-edge swipe-up-and-hold touch gesture, or keep KEYCODE_APP_SWITCH without checking navigation_mode, which gestural Pixels ignore?

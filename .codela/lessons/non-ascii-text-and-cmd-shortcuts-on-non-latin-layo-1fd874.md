@@ -33,3 +33,6 @@ Users on Cyrillic or other non-Latin keyboards could not type their language int
 - Identify modifier shortcuts by the hardware keyCode rather than by the characters the key produces, so they work whatever keyboard layout is active.
 - Give each clipboard control message an increasing sequence number rather than a constant zero.
 - Test input changes with a Russian (non-Latin) macOS layout active.
+
+## Check before you finish
+Answer from your diff; if the answer is no, fix it first: Does sendText route any text containing non-ASCII characters to TYPE_SET_CLIPBOARD with paste enabled instead of TYPE_INJECT_TEXT? ("привет" → clipboard, "abc" → inject)
