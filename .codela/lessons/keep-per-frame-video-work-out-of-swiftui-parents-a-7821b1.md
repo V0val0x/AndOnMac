@@ -37,3 +37,6 @@ Users saw the mirrored phone screen freeze or glitch and clicks stop working aft
 - Do not do blocking decoder waits or invalidation on the calling thread or while holding decoderLock; release the lock and tear down on a background queue
 - Capture a session generation at connect time and have background readers and their deferred cleanup check it, so a stale session cannot act on a new one
 - Guard `@Published` writes so they only fire when the value actually changes
+
+## Check before you finish
+Answer from your diff; if the answer is no, fix it first: Does my diff avoid re-binding frame callbacks in updateNSView on every update, and keep per-frame state observed only in leaf views rather than parents?

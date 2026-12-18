@@ -32,3 +32,6 @@ Background `adb connect` attempts that keep firing could put the app into a reco
 - Limit background reconnects to known devices the user marked autoConnect, cap how many are tried, and keep a meaningful throttle between attempts
 - When the phone uses dynamic wireless debugging, prefer the cached mDNS connect port over a fixed 5555 rather than trying ports one after another
 - Keep a user-facing way to reset ADB and recover USB when the connection state gets stuck
+
+## Check before you finish
+Answer from your diff; if the answer is no, fix it first: Does this diff leave discovery callbacks only caching the IP and port, with background reconnects limited to opted-in known devices and throttled? (no auto-connect from discovery → yes)

@@ -32,3 +32,6 @@ MCP tool calls drive device input through this path. When a call is cancelled it
 - After any `try?`-swallowed sleep in a timeout task, check Task.isCancelled before doing the timeout action, or let the cancellation error propagate.
 - Check for cancellation before registering a continuation or sending a command, and resume the continuation with CancellationError straight away if the task is already cancelled.
 - In the Kotlin daemon, restore the interrupt flag when catching InterruptedException. Keep event times monotonic by timing them from the last event sent, not from downTime.
+
+## Check before you finish
+Answer from your diff; if the answer is no, fix it first: Does my diff check Task.isCancelled after any try? await Task.sleep before the timeout action, and check cancellation before registering a continuation or sending a command? (already-cancelled task → no waiter registered)
