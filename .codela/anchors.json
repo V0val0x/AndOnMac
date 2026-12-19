@@ -366,22 +366,28 @@
    {
     "id": "30799963-a9e6-4e41-9ad6-b6a75eb0c9df",
     "severity": "medium",
-    "summary": "MirrorService's pkill cleanup is registered with ProcessLifecycleManager; always wait for it to exit inside the background work, or tracking ends early.",
+    "summary": "MirrorService's orphan-audio cleanup helper (now pgrep, formerly pkill) is registered with ProcessLifecycleManager. Always wait for it to exit inside the background work, or tracking ends early.",
     "file": ".codela/lessons/wait-for-tracked-pkill-to-exit-before-unregisterin-2478c5.md",
     "keys": [
-     "work",
      "pkill.waitUntilExit",
      "waitUntilExit",
+     "work",
      "pkill.run",
      "pkill.isRunning",
-     "ProcessLifecycleManager.shared.unregister"
+     "killOrphanAudioProcesses",
+     "killOrphanAudioProcessesLocked",
+     "audioLifecycleLock",
+     "/usr/bin/pgrep",
+     "ProcessLifecycleManager.shared.unregister",
+     "defer",
+     "pgrep.waitUntilExit"
     ],
     "topics": [
      "mirror cleanup",
      "process lifecycle",
      "watchdog"
     ],
-    "check": "Does every helper Process launched in the changed code get waited on (waitUntilExit or isRunning) before its ProcessLifecycleManager unregister runs, regardless of any fire-and-forget flag?"
+    "check": "Does every helper Process I launch in this diff still get waitUntilExit (or equivalent) before its ProcessLifecycleManager unregister runs, even on the non-blocking path? (pkill running, waitUntilExit false → still waits)"
    },
    {
     "id": "8a8f0b2c-ba43-4180-89f3-e0c01ee09d84",
